@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lady Gaga - More Than a Pop Star</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #ff1493;
+  --dark: #0a0a0a;
+  --gray: #1a1a1a;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Bebas Neue', sans-serif;
+  background: var(--dark);
+  color: white;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: absolute;
+  top: 0; left: 0;
+}
+.slide.active { display: flex; animation: fadeIn 0.9s ease forwards; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══ BOUTONS ══ */
+.btn {
+  margin-top: 28px;
+  padding: 14px 36px;
+  background: transparent;
+  border: 2px solid var(--pink);
+  color: var(--pink);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.05em;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .25s;
+  position: relative;
+  z-index: 10;
+  touch-action: manipulation;
+}
+.btn:hover, .btn:active { background: var(--pink); color: black; }
+
+#exitBtn {
+  position: fixed;
+  top: 14px; right: 14px;
+  padding: 7px 14px;
+  background: transparent;
+  border: 1.5px solid rgba(255,20,147,.5);
+  color: rgba(255,20,147,.7);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.8em;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .2s;
+  z-index: 999;
+  display: none;
+  touch-action: manipulation;
+}
+#exitBtn:hover { border-color: var(--pink); color: var(--pink); }
+
+/* ══ PROGRESS BAR ══ */
+#progressBar {
+  position: fixed;
+  bottom: 0; left: 0;
+  height: 3px;
+  background: var(--pink);
+  transition: width .4s ease;
+  z-index: 100;
+  display: none;
+}
+
+/* ══ NOTES ══ */
+.note {
+  position: fixed;
+  font-size: 1.8rem;
+  color: var(--pink);
+  pointer-events: none;
+  animation: fall linear forwards;
+  z-index: 5;
+}
+@keyframes fall {
+  from { transform: translateY(-80px) rotate(0deg); opacity: 1; }
+  to   { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes pulse {
+  0%   { transform: scale(.8); opacity: .4; }
+  50%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(.8); opacity: .4; }
+}
+
+/* ════════════════════════════════════
+   DESKTOP STYLES
+════════════════════════════════════ */
+body.desktop #slideLang::before,
+body.desktop #slide1::before,
+body.desktop #slideFin::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,20,147,.15), transparent 65%);
+  animation: pulse 5s infinite ease-in-out;
+  pointer-events: none;
+}
+
+body.desktop #slide1 h1 { font-size: 9em; letter-spacing: 6px; color: var(--pink); line-height: .9; position: relative; z-index:1; }
+body.desktop #slide1 .sub { font-family: 'Cormorant Garamond', serif; font-style:italic; font-size:2em; color:rgba(255,255,255,.7); margin-top:15px; letter-spacing:4px; position:relative; z-index:1; }
+body.desktop #slide2 h2 { font-size: 4em; color: var(--pink); margin-bottom: 20px; }
+body.desktop #slide2 p  { font-size: 1.3em; margin: 8px 0; color: rgba(255,255,255,.85); }
+
+body.desktop .content-slide {
+  padding: 45px 40px; max-width: 900px; width: 90%;
+  background: white; color: black; border-radius: 12px;
+  position: relative; z-index: 1; overflow-y: auto; max-height: 85vh;
+}
+body.desktop .content-slide h2 { font-size: 2.8em; border-bottom: 3px solid var(--pink); padding-bottom:10px; margin-bottom:20px; color:#111; }
+body.desktop .content-slide p  { font-family:'Cormorant Garamond',serif; font-size:1.2em; line-height:1.7; margin-bottom:10px; color:#222; font-weight:300; }
+
+body.desktop .img-slide { display:grid; grid-template-columns:1fr 1fr; width:100%; height:100%; align-items:stretch; }
+body.desktop .img-slide .img-panel { background-size:cover; background-position:center; position:relative; }
+body.desktop .img-slide .img-panel::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,.35); }
+body.desktop .img-slide .text-panel { background:var(--gray); display:flex; flex-direction:column; justify-content:center; padding:60px 50px; text-align:left; }
+body.desktop .img-slide .text-panel h2 { font-size:2.8em; color:var(--pink); margin-bottom:18px; }
+body.desktop .img-slide .text-panel p  { font-family:'Cormorant Garamond',serif; font-size:1.25em; line-height:1.7; color:rgba(255,255,255,.85); font-weight:300; margin-bottom:10px; }
+
+body.desktop #slideFin h2 { font-size:5em; color:var(--pink); position:relative; z-index:1; }
+body.desktop #slideFin p  { font-family:'Cormorant Garamond',serif; font-size:1.6em; font-style:italic; color:rgba(255,255,255,.75); margin-top:15px; position:relative; z-index:1; max-width:700px; line-height:1.5; }
+
+body.desktop .lang-grid { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; position:relative; z-index:1; }
+body.desktop #slideLang h2 { font-size:2em; color:rgba(255,255,255,.5); letter-spacing:6px; margin-bottom:50px; position:relative; z-index:1; }
+body.desktop .lang-btn { padding:22px 36px; background:transparent; border:2px solid rgba(255,20,147,.4); color:white; font-family:'Bebas Neue',sans-serif; font-size:1.3em; letter-spacing:4px; cursor:pointer; transition:.3s; display:flex; flex-direction:column; align-items:center; gap:8px; }
+body.desktop .lang-btn .flag { font-size:2em; }
+body.desktop .lang-btn .lang-name { font-size:0.9em; color:rgba(255,255,255,.6); letter-spacing:2px; }
+body.desktop .lang-btn:hover { border-color:var(--pink); background:rgba(255,20,147,.08); }
+body.desktop .lang-btn.easter { border-color:rgba(255,20,147,.2); color:rgba(255,255,255,.3); }
+body.desktop .lang-btn.easter:hover { border-color:var(--pink); color:white; background:rgba(255,20,147,.15); }
+
+body.desktop .big-quote { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:2.6em; line-height:1.4; max-width:850px; color:white; }
+body.desktop #wrong { font-family:'Bebas Neue',sans-serif; font-size:3em; color:var(--pink); display:inline-block; line-height:1; }
+body.desktop .end-quote { font-family:'Cormorant Garamond',serif; font-size:3.5em; color:white; font-style:italic; line-height:1; margin-left:3px; }
+body.desktop .wrong-wrap { display:flex; align-items:baseline; justify-content:center; margin-top:5px; }
+
+body.desktop .credits-box { max-width:850px; width:90%; padding:50px 45px; background:var(--gray); border-radius:12px; text-align:left; overflow-y:auto; max-height:85vh; }
+body.desktop .credits-box h2 { font-size:2.8em; color:var(--pink); border-bottom:2px solid rgba(255,20,147,.3); padding-bottom:12px; margin-bottom:25px; }
+
+/* ════════════════════════════════════
+   MOBILE STYLES
+════════════════════════════════════ */
+
+/* LANG */
+body.mobile #slideLang { padding: 30px 20px; background: var(--dark); }
+body.mobile #slideLang h2 { font-size: 1.2em; color: rgba(255,255,255,.5); letter-spacing: 4px; margin-bottom: 35px; }
+body.mobile .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 340px; }
+body.mobile .lang-btn {
+  padding: 18px 10px;
+  background: rgba(255,255,255,.03);
+  border: 1.5px solid rgba(255,20,147,.35);
+  color: white;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1em;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .2s;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  border-radius: 8px;
+  touch-action: manipulation;
+}
+body.mobile .lang-btn .flag { font-size: 1.8em; }
+body.mobile .lang-btn .lang-name { font-size: 0.75em; color: rgba(255,255,255,.5); letter-spacing: 1px; }
+body.mobile .lang-btn:active { border-color: var(--pink); background: rgba(255,20,147,.1); }
+body.mobile .lang-btn.easter { border-color: rgba(255,20,147,.15); color: rgba(255,255,255,.25); }
+body.mobile .lang-btn.easter:active { border-color: var(--pink); color: white; }
+
+/* TITRE */
+body.mobile #slide1 { background: var(--dark); padding: 20px; }
+body.mobile #slide1 h1 { font-size: 4.5em; letter-spacing: 3px; color: var(--pink); line-height: .9; }
+body.mobile #slide1 .sub { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2em; color:rgba(255,255,255,.7); margin-top:12px; letter-spacing:3px; }
+
+/* EXPERIENCE */
+body.mobile #slide2 { padding: 30px 20px; }
+body.mobile #slide2 h2 { font-size: 2em; color: var(--pink); margin-bottom: 20px; }
+body.mobile #slide2 p  { font-size: 1.1em; margin: 10px 0; color: rgba(255,255,255,.85); }
+
+/* CITATION */
+body.mobile #slide3 { padding: 30px 24px; }
+body.mobile .big-quote { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.5em; line-height:1.5; color:white; max-width:100%; }
+body.mobile .wrong-wrap { display:flex; align-items:baseline; justify-content:center; margin-top:4px; flex-wrap:wrap; }
+body.mobile #wrong { font-family:'Bebas Neue',sans-serif; font-size:2.2em; color:var(--pink); display:inline-block; line-height:1; }
+body.mobile .end-quote { font-family:'Cormorant Garamond',serif; font-size:2.5em; color:white; font-style:italic; line-height:1; margin-left:3px; }
+
+/* CONTENU BLANC */
+body.mobile .content-slide {
+  padding: 28px 22px;
+  width: 92%;
+  background: white;
+  color: black;
+  border-radius: 16px;
+  overflow-y: auto;
+  max-height: 82dvh;
+}
+body.mobile .content-slide h2 { font-size: 1.7em; border-bottom: 2px solid var(--pink); padding-bottom: 8px; margin-bottom: 14px; color: #111; }
+body.mobile .content-slide p  { font-family:'Cormorant Garamond',serif; font-size:1.05em; line-height:1.65; margin-bottom:10px; color:#222; font-weight:300; }
+
+/* IMAGE SLIDES — version mobile : image en haut, texte en bas */
+body.mobile .img-slide {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+}
+body.mobile .img-slide .img-panel {
+  flex: 0 0 40%;
+  background-size: cover;
+  background-position: center top;
+  position: relative;
+}
+body.mobile .img-slide .img-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.1), rgba(10,10,10,.6));
+}
+body.mobile .img-slide .text-panel {
+  flex: 1;
+  background: var(--gray);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 22px;
+  text-align: left;
+  overflow-y: auto;
+}
+body.mobile .img-slide .text-panel h2 { font-size: 1.8em; color: var(--pink); margin-bottom: 12px; }
+body.mobile .img-slide .text-panel p  { font-family:'Cormorant Garamond',serif; font-size:1.05em; line-height:1.6; color:rgba(255,255,255,.85); font-weight:300; margin-bottom:8px; }
+
+/* FIN */
+body.mobile #slideFin { padding: 30px 24px; }
+body.mobile #slideFin h2 { font-size: 3.5em; color: var(--pink); }
+body.mobile #slideFin p  { font-family:'Cormorant Garamond',serif; font-size:1.15em; font-style:italic; color:rgba(255,255,255,.75); margin-top:14px; line-height:1.5; max-width:320px; }
+
+/* CREDITS */
+body.mobile .credits-box {
+  width: 92%;
+  padding: 28px 22px;
+  background: var(--gray);
+  border-radius: 16px;
+  text-align: left;
+  overflow-y: auto;
+  max-height: 82dvh;
+}
+body.mobile .credits-box h2 { font-size: 1.7em; color: var(--pink); border-bottom: 1.5px solid rgba(255,20,147,.3); padding-bottom: 10px; margin-bottom: 18px; }
+
+/* CREDITS COMMUNS */
+.credit-item { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.credit-item:last-of-type { border-bottom: none; }
+.credit-item .slide-label { font-size: 0.75em; letter-spacing: 3px; color: var(--pink); margin-bottom: 3px; }
+.credit-item .credit-title { font-size: 1.1em; letter-spacing: 1px; color: white; margin-bottom: 2px; }
+.credit-item .credit-source { font-family:'Cormorant Garamond',serif; font-size:.95em; font-style:italic; color:rgba(255,255,255,.5); }
+.credits-disclaimer { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:.9em; color:rgba(255,255,255,.3); margin-top:18px; line-height:1.6; }
+
+/* BOOM ANIMATION */
+#wrong.boom { animation: zoomBoom .35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes zoomBoom {
+  0%   { transform: scale(1);  opacity: .2; }
+  55%  { transform: scale(22); opacity: 1; }
+  100% { transform: scale(18); opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<button id="exitBtn" onclick="exitFS()">✕ EXIT</button>
+<div id="progressBar"></div>
+
+<div id="slideLang" class="slide active">
+  <h2>CHOOSE YOUR LANGUAGE</h2>
+  <div class="lang-grid">
+    <button class="lang-btn" onclick="setLang('fr')">
+      <span class="flag">🇫🇷</span>
+      <span>FRANÇAIS</span>
+      <span class="lang-name">French</span>
+    </button>
+    <button class="lang-btn" onclick="setLang('en')">
+      <span class="flag">🇬🇧</span>
+      <span>ENGLISH</span>
+      <span class="lang-name">Anglais</span>
+    </button>
+    <button class="lang-btn" onclick="setLang('it')">
+      <span class="flag">🇮🇹</span>
+      <span>ITALIANO</span>
+      <span class="lang-name">Italien</span>
+    </button>
+    <button class="lang-btn easter" onclick="setLang('ny')">
+      <span class="flag">🗽</span>
+      <span>NEW YORK</span>
+      <span class="lang-name">?????</span>
+    </button>
+  </div>
+</div>
+
+<div id="slide1" class="slide">
+  <h1>Lady Gaga</h1>
+  <p class="sub" data-i18n="subtitle"></p>
+</div>
+
+<div id="slide2" class="slide">
+  <h2 data-i18n="exp_title"></h2>
+  <p data-i18n="exp_headphones"></p>
+  <p data-i18n="exp_volume"></p>
+  <button class="btn" id="startBtn" data-i18n="exp_btn"></button>
+</div>
+
+<div id="slide3" class="slide">
+  <p class="big-quote" data-i18n="quote_before"></p>
+  <div class="wrong-wrap">
+    <span id="wrong" data-i18n="quote_wrong"></span><span class="end-quote">"</span>
+  </div>
+</div>
+
+<div id="slide4" class="slide">
+  <div class="content-slide">
+    <h2 data-i18n="bio_title"></h2>
+    <p data-i18n="bio_p1"></p>
+    <p data-i18n="bio_p2"></p>
+    <p data-i18n="bio_p3"></p>
+    <button class="btn" onclick="next()" data-i18n="next_btn"></button>
+  </div>
+</div>
+
+<div id="slide5" class="slide">
+  <div class="img-slide">
+    <div class="img-panel" data-wiki="fame"></div>
+    <div class="text-panel">
+      <h2 data-i18n="fame_title"></h2>
+      <p data-i18n="fame_p1"></p>
+      <p data-i18n="fame_p2"></p>
+      <button class="btn" onclick="next()" data-i18n="next_btn"></button>
+    </div>
+  </div>
+</div>
+
+<div id="slide6" class="slide">
+  <div class="img-slide">
+    <div class="img-panel" data-wiki="monster"></div>
+    <div class="text-panel">
+      <h2 data-i18n="monster_title"></h2>
+      <p data-i18n="monster_p1"></p>
+      <p data-i18n="monster_p2"></p>
+      <button class="btn" onclick="next()" data-i18n="next_btn"></button>
+    </div>
+  </div>
+</div>
+
+<div id="slide7" class="slide">
+  <div class="img-slide">
+    <div class="img-panel" data-wiki="born"></div>
+    <div class="text-panel">
+      <h2 data-i18n="born_title"></h2>
+      <p data-i18n="born_p1"></p>
+      <p data-i18n="born_p2"></p>
+      <button class="btn" onclick="next()" data-i18n="next_btn"></button>
+    </div>
+  </div>
+</div>
+
+<div id="slide8" class="slide">
+  <div class="content-slide">
+    <h2 data-i18n="artpop_title"></h2>
+    <p data-i18n="artpop_p1"></p>
+    <p data-i18n="artpop_p2"></p>
+    <p data-i18n="artpop_p3"></p>
+    <button class="btn" onclick="next()" data-i18n="next_btn"></button>
+  </div>
+</div>
+
+<div id="slide9" class="slide">
+  <div class="img-slide">
+    <div class="img-panel" data-wiki="grammys"></div>
+    <div class="text-panel">
+      <h2 data-i18n="star_title"></h2>
+      <p data-i18n="star_p1"></p>
+      <p data-i18n="star_p2"></p>
+      <button class="btn" onclick="next()" data-i18n="next_btn"></button>
+    </div>
+  </div>
+</div>
+
+<div id="slide10" class="slide">
+  <div class="img-slide">
+    <div class="img-panel" data-wiki="chromatica"></div>
+    <div class="text-panel">
+      <h2 data-i18n="chroma_title"></h2>
+      <p data-i18n="chroma_p1"></p>
+      <p data-i18n="chroma_p2"></p>
+      <button class="btn" onclick="next()" data-i18n="next_btn"></button>
+    </div>
+  </div>
+</div>
+
+<div id="slide11" class="slide">
+  <div class="content-slide">
+    <h2 data-i18n="legacy_title"></h2>
+    <p data-i18n="legacy_p1"></p>
+    <p data-i18n="legacy_p2"></p>
+    <p data-i18n="legacy_p3"></p>
+    <button class="btn" onclick="next()" data-i18n="next_btn"></button>
+  </div>
+</div>
+
+<div id="slideFin" class="slide">
+  <h2 data-i18n="fin_title"></h2>
+  <p data-i18n="fin_quote"></p>
+  <button class="btn" style="margin-top:32px;" onclick="next()" data-i18n="fin_btn"></button>
+</div>
+
+<div id="slideCredits" class="slide">
+  <div class="credits-box">
+    <h2 data-i18n="credits_title"></h2>
+    <div class="credit-item">
+      <div class="slide-label" data-i18n="cr_slide5"></div>
+      <div class="credit-title">Lady Gaga · Fame Ball Tour</div>
+      <div class="credit-source">Twitter / pbs.twimg.com</div>
+    </div>
+    <div class="credit-item">
+      <div class="slide-label" data-i18n="cr_slide6"></div>
+      <div class="credit-title">Lady Gaga · Monster Ball Tour</div>
+      <div class="credit-source">Pinterest / i.pinimg.com</div>
+    </div>
+    <div class="credit-item">
+      <div class="slide-label" data-i18n="cr_slide7"></div>
+      <div class="credit-title">Lady Gaga · Born This Way Ball</div>
+      <div class="credit-source">Reddit / r/LadyGaga</div>
+    </div>
+    <div class="credit-item">
+      <div class="slide-label" data-i18n="cr_slide9"></div>
+      <div class="credit-title">Lady Gaga · Grammy Awards 2019</div>
+      <div class="credit-source">Vogue UK / media.vogue.co.uk</div>
+    </div>
+    <div class="credit-item">
+      <div class="slide-label" data-i18n="cr_slide10"></div>
+      <div class="credit-title">Lady Gaga · Chromatica Ball</div>
+      <div class="credit-source">Reddit / r/LadyGaga</div>
+    </div>
+    <p class="credits-disclaimer" data-i18n="credits_disclaimer"></p>
+    <button class="btn" style="margin-top:28px;" onclick="exitFS()" data-i18n="quit_btn"></button>
+  </div>
+</div>
+
+<audio id="music" preload="auto">
+  <source src="audio.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ══════════════════════════════════════════
+//  DÉTECTION APPAREIL
+// ══════════════════════════════════════════
+const isMobile = /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+  || window.innerWidth <= 768;
+document.body.classList.add(isMobile ? 'mobile' : 'desktop');
+
+// ══════════════════════════════════════════
+//  TRADUCTIONS
+// ══════════════════════════════════════════
+const i18n = {
+  fr: {
+    subtitle:'More Than a Pop Star',exp_title:'C\'EST UNE EXPÉRIENCE',exp_headphones:'🎧 Mets un casque',exp_volume:'🔊 Monte le son',exp_btn:'ENTRER DANS L\'EXPÉRIENCE',
+    quote_before:'"They told you that you couldn\'t,\nso you proved them',quote_wrong:'WRONG.',
+    bio_title:'Naissance d\'une Icône',bio_p1:'Stefani Joanne Angelina Germanotta naît le 28 mars 1986 à Manhattan, New York, dans une famille italo-américaine.',bio_p2:'Elle apprend le piano dès l\'âge de 4 ans. À 17 ans, elle intègre la Tisch School of the Arts de NYU.',bio_p3:'Elle quitte l\'université pour tout miser sur sa musique.',
+    fame_title:'The Fame (2008)',fame_p1:'Premier album. Explosion mondiale avec Just Dance et Poker Face.',fame_p2:'Un style visuel radicalement nouveau : costumes extravagants, maquillage architecturé.',
+    monster_title:'The Fame Monster (2009)',monster_p1:'Extension sombre et cinématographique. Thèmes : la peur, la célébrité, la monstruosité.',monster_p2:'Bad Romance redéfinit le format du clip mondial.',
+    born_title:'Born This Way (2011)',born_p1:'Hymne universel à l\'acceptation de soi.',born_p2:'Un million de copies en 5 jours. Icône LGBTQ+.',
+    artpop_title:'Artpop & Joanne',artpop_p1:'Artpop (2013) — Expérimental, provocateur, mal compris. Réhabilité depuis.',artpop_p2:'Joanne (2016) — Album intime dédié à sa tante décédée. Country, rock, folk.',artpop_p3:'Entre les deux : fibromyalgie, dépression, résilience.',
+    star_title:'A Star Is Born (2018)',star_p1:'Elle joue, chante, produit. Performance unanimement saluée.',star_p2:'Shallow remporte l\'Oscar de la meilleure chanson.',
+    chroma_title:'Chromatica (2020)',chroma_p1:'Retour à la pop électronique. Concept-album de guérison.',chroma_p2:'Rain On Me avec Ariana Grande.',
+    legacy_title:'Un Héritage Vivant',legacy_p1:'6 Grammy Awards. 1 Oscar. Des centaines de millions d\'albums.',legacy_p2:'Fondatrice de la Born This Way Foundation.',legacy_p3:'Radicalement soi-même — et le monde en a changé.',
+    fin_title:'MERCI',fin_quote:'"I am so in love with my art."',fin_btn:'CRÉDITS →',
+    credits_title:'Crédits Images',cr_slide5:'SLIDE 5 — THE FAME',cr_slide6:'SLIDE 6 — FAME MONSTER',cr_slide7:'SLIDE 7 — BORN THIS WAY',cr_slide9:'SLIDE 9 — A STAR IS BORN',cr_slide10:'SLIDE 10 — CHROMATICA',
+    credits_disclaimer:'Images appartenant à leurs propriétaires respectifs. Usage éducatif uniquement.',next_btn:'SUIVANT →',quit_btn:'QUITTER',exit_btn:'✕ QUITTER',
+  },
+  en: {
+    subtitle:'More Than a Pop Star',exp_title:'THIS IS AN EXPERIENCE',exp_headphones:'🎧 Put on headphones',exp_volume:'🔊 Turn up the volume',exp_btn:'ENTER THE EXPERIENCE',
+    quote_before:'"They told you that you couldn\'t,\nso you proved them',quote_wrong:'WRONG.',
+    bio_title:'Birth of an Icon',bio_p1:'Stefani Joanne Angelina Germanotta was born March 28, 1986 in Manhattan, New York, into an Italian-American family.',bio_p2:'She started piano at age 4. At 17, admitted early to NYU\'s Tisch School of the Arts.',bio_p3:'She dropped out to bet everything on her music.',
+    fame_title:'The Fame (2008)',fame_p1:'Debut album. Global explosion with Just Dance and Poker Face.',fame_p2:'A radically new visual style: extravagant costumes, architectural makeup.',
+    monster_title:'The Fame Monster (2009)',monster_p1:'Dark, cinematic extension. Themes: fear, fame, monstrosity.',monster_p2:'Bad Romance redefined the music video format worldwide.',
+    born_title:'Born This Way (2011)',born_p1:'A universal anthem for self-acceptance and freedom.',born_p2:'One million copies in 5 days. LGBTQ+ icon.',
+    artpop_title:'Artpop & Joanne',artpop_p1:'Artpop (2013) — Experimental, provocative, misunderstood. Since rehabilitated.',artpop_p2:'Joanne (2016) — Intimate album dedicated to her late aunt. Country, rock, folk.',artpop_p3:'In between: fibromyalgia, depression, resilience.',
+    star_title:'A Star Is Born (2018)',star_p1:'She acts, sings, produces. Unanimously praised by critics.',star_p2:'Shallow wins the Oscar for Best Original Song.',
+    chroma_title:'Chromatica (2020)',chroma_p1:'Return to electronic pop. A concept album about healing.',chroma_p2:'Rain On Me with Ariana Grande.',
+    legacy_title:'A Living Legacy',legacy_p1:'6 Grammys. 1 Oscar. Hundreds of millions of albums sold.',legacy_p2:'Founder of the Born This Way Foundation.',legacy_p3:'Radically herself — and the world changed for it.',
+    fin_title:'THANK YOU',fin_quote:'"I am so in love with my art."',fin_btn:'CREDITS →',
+    credits_title:'Image Credits',cr_slide5:'SLIDE 5 — THE FAME',cr_slide6:'SLIDE 6 — FAME MONSTER',cr_slide7:'SLIDE 7 — BORN THIS WAY',cr_slide9:'SLIDE 9 — A STAR IS BORN',cr_slide10:'SLIDE 10 — CHROMATICA',
+    credits_disclaimer:'All images belong to their respective owners. Educational use only.',next_btn:'NEXT →',quit_btn:'EXIT',exit_btn:'✕ EXIT',
+  },
+  it: {
+    subtitle:'Più di una Pop Star',exp_title:'QUESTA È UN\'ESPERIENZA',exp_headphones:'🎧 Metti le cuffie',exp_volume:'🔊 Alza il volume',exp_btn:'ENTRA NELL\'ESPERIENZA',
+    quote_before:'"They told you that you couldn\'t,\nso you proved them',quote_wrong:'WRONG.',
+    bio_title:'Nascita di un\'Icona',bio_p1:'Stefani Joanne Angelina Germanotta nasce il 28 marzo 1986 a Manhattan, in una famiglia italoamericana.',bio_p2:'Inizia il pianoforte a 4 anni. A 17 è ammessa alla Tisch School of the Arts della NYU.',bio_p3:'Lascia l\'università per scommettere tutto sulla sua musica.',
+    fame_title:'The Fame (2008)',fame_p1:'Primo album. Esplosione mondiale con Just Dance e Poker Face.',fame_p2:'Uno stile visivo radicalmente nuovo: costumi stravaganti, trucco architettonico.',
+    monster_title:'The Fame Monster (2009)',monster_p1:'Un\'estensione oscura e cinematografica. Temi: paura, fama, mostruosità.',monster_p2:'Bad Romance ridefinisce il formato del videoclip.',
+    born_title:'Born This Way (2011)',born_p1:'Un inno universale all\'accettazione di sé.',born_p2:'Un milione di copie in 5 giorni. Icona LGBTQ+.',
+    artpop_title:'Artpop & Joanne',artpop_p1:'Artpop (2013) — Sperimentale, provocatorio, incompreso. Rivalutato da allora.',artpop_p2:'Joanne (2016) — Album intimo dedicato alla zia scomparsa. Country, rock, folk.',artpop_p3:'Nel mezzo: fibromialgia, depressione, resilienza.',
+    star_title:'A Star Is Born (2018)',star_p1:'Recita, canta, produce. Acclamata dalla critica mondiale.',star_p2:'Shallow vince l\'Oscar per la migliore canzone originale.',
+    chroma_title:'Chromatica (2020)',chroma_p1:'Ritorno alla pop elettronica. Un concept album sulla guarigione.',chroma_p2:'Rain On Me con Ariana Grande.',
+    legacy_title:'Un\'Eredità Vivente',legacy_p1:'6 Grammy. 1 Oscar. Centinaia di milioni di album venduti.',legacy_p2:'Fondatrice della Born This Way Foundation.',legacy_p3:'Radicalmente sé stessa — e il mondo è cambiato per questo.',
+    fin_title:'GRAZIE',fin_quote:'"Sono così innamorata della mia arte."',fin_btn:'CREDITI →',
+    credits_title:'Crediti Immagini',cr_slide5:'SLIDE 5 — THE FAME',cr_slide6:'SLIDE 6 — FAME MONSTER',cr_slide7:'SLIDE 7 — BORN THIS WAY',cr_slide9:'SLIDE 9 — A STAR IS BORN',cr_slide10:'SLIDE 10 — CHROMATICA',
+    credits_disclaimer:'Tutte le immagini appartengono ai rispettivi proprietari. Solo uso educativo.',next_btn:'AVANTI →',quit_btn:'ESCI',exit_btn:'✕ ESCI',
+  },
+  ny: {
+    subtitle:'More Than a Pop Star, capisce?',exp_title:'YO, THIS IS AN EXPERIENCE',exp_headphones:'🎧 Put dem headphones on, fuggedaboudit',exp_volume:'🔊 Crank it up, we\'re in New Yawk',exp_btn:'LET\'S GO ALREADY',
+    quote_before:'"They said you couldn\'t make it in this city,\nso you told \'em they were',quote_wrong:'DEAD WRONG.',
+    bio_title:'A Kid from the City',bio_p1:'Stefani Germanotta — born and raised on the Upper West Side. A real New Yawk girl, through and through.',bio_p2:'Piano at 4. NYU Tisch at 17. Italian roots, Manhattan soul.',bio_p3:'She hit the Lower East Side open mics and never looked back. Fuggedaboudit.',
+    fame_title:'The Fame (2008)',fame_p1:'Just Dance and Poker Face blew up faster than a hot dog cart on 5th Ave.',fame_p2:'Pure downtown NYC energy in a global package.',
+    monster_title:'The Fame Monster (2009)',monster_p1:'Dark, cinematic — like a walk through the subway at 2am.',monster_p2:'Bad Romance played on every screen from Times Square to Tokyo.',
+    born_title:'Born This Way (2011)',born_p1:'The anthem. This city taught her to be herself.',born_p2:'A million copies in 5 days. From cabs to corner stores.',
+    artpop_title:'Artpop & Joanne',artpop_p1:'Artpop (2013) — Weird, wild, way ahead of its time. Classic New Yawk: misunderstood, then celebrated.',artpop_p2:'Joanne (2016) — Raw. Real. Like a Sunday in Brooklyn.',artpop_p3:'Sick, depressed, still standing. That\'s a New Yawker for ya.',
+    star_title:'A Star Is Born (2018)',star_p1:'She acted, sang, produced. Hollywood didn\'t know what hit \'em.',star_p2:'Shallow won the Oscar. The whole city went nuts.',
+    chroma_title:'Chromatica (2020)',chroma_p1:'Back to the dancefloor — the only therapy that works.',chroma_p2:'Rain On Me with Ariana? Two New Yawk girls. One banger.',
+    legacy_title:'The Legacy, Capisce?',legacy_p1:'6 Grammys. 1 Oscar. More records than pigeons in Central Park.',legacy_p2:'She started a foundation for mental health. In this city, you look out for each other.',legacy_p3:'From the Upper West Side to the whole world.',
+    fin_title:'THANK YOU, NEW YAWK',fin_quote:'"This city made me. And I am so in love with my art."',fin_btn:'CREDITS →',
+    credits_title:'Image Credits, Alright?',cr_slide5:'SLIDE 5 — THE FAME',cr_slide6:'SLIDE 6 — FAME MONSTER',cr_slide7:'SLIDE 7 — BORN THIS WAY',cr_slide9:'SLIDE 9 — A STAR IS BORN',cr_slide10:'SLIDE 10 — CHROMATICA',
+    credits_disclaimer:'All images belong to their respective owners. Educational use only. We\'re not animals.',next_btn:'NEXT →',quit_btn:'GET OUTTA HERE',exit_btn:'✕ GET OUTTA',
+  }
+};
+
+// ══════════════════════════════════════════
+//  ÉTAT
+// ══════════════════════════════════════════
+const slideIds = [
+  'slide1','slide2','slide3','slide4','slide5','slide6',
+  'slide7','slide8','slide9','slide10','slide11','slideFin','slideCredits'
+];
+let currentIndex = 0;
+
+// ══════════════════════════════════════════
+//  LANGUE
+// ══════════════════════════════════════════
+function setLang(lang) {
+  const t = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+  document.getElementById('exitBtn').textContent = t.exit_btn;
+  setTimeout(() => goTo('slide1'), 300);
+  setTimeout(() => goTo('slide2'), 2800);
+}
+
+// ══════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════
+function goTo(id) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  currentIndex = slideIds.indexOf(id);
+  updateProgress();
+}
+
+function next() {
+  const n = currentIndex + 1;
+  if (n < slideIds.length) goTo(slideIds[n]);
+}
+
+function updateProgress() {
+  const bar = document.getElementById('progressBar');
+  if (currentIndex >= 3) {
+    bar.style.display = 'block';
+    const pct = ((currentIndex - 3) / (slideIds.length - 4)) * 100;
+    bar.style.width = pct + '%';
+  } else {
+    bar.style.display = 'none';
+  }
+}
+
+function exitFS() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  document.getElementById('exitBtn').style.display = 'none';
+}
+
+// ══════════════════════════════════════════
+//  START
+// ══════════════════════════════════════════
+document.getElementById('startBtn').addEventListener('click', () => {
+  if (!isMobile) {
+    document.documentElement.requestFullscreen().catch(() => {});
+    document.getElementById('exitBtn').style.display = 'block';
+  }
+  const music = document.getElementById('music');
+  music.currentTime = 0;
+  const doPlay = () => music.play().catch(() => {});
+  if (music.readyState >= 3) doPlay();
+  else music.addEventListener('canplaythrough', doPlay, { once: true });
+
+  spawnNotes();
+  goTo('slide3');
+  setTimeout(() => {
+    document.getElementById('wrong').classList.add('boom');
+    setTimeout(() => goTo('slide4'), 2200);
+  }, 4500);
+});
+
+// ══════════════════════════════════════════
+//  NOTES
+// ══════════════════════════════════════════
+function spawnNotes() {
+  const symbols = ['♪','♫','♬'];
+  let count = 0;
+  const interval = setInterval(() => {
+    const note = document.createElement('div');
+    note.classList.add('note');
+    note.textContent = symbols[Math.floor(Math.random() * 3)];
+    note.style.left = Math.random() * 100 + 'vw';
+    note.style.animationDuration = (3 + Math.random() * 2) + 's';
+    document.body.appendChild(note);
+    setTimeout(() => note.remove(), 5000);
+    if (++count > 20) clearInterval(interval);
+  }, 250);
+}
+
+// ══════════════════════════════════════════
+//  IMAGES
+// ══════════════════════════════════════════
+const imageMap = {
+  fame:       'https://pbs.twimg.com/media/F5O6ZTMWQAAyw2g.jpg',
+  monster:    'https://i.pinimg.com/736x/23/e6/2b/23e62bd0c1eb50addb0881466cc3ad59.jpg',
+  born:       'https://preview.redd.it/born-this-way-colorized-v0-sjdhhdltbca81.jpg?width=640&crop=smart&auto=webp&s=33a76818aecf3e2c7af9b51142a0a09540b7d51a',
+  grammys:    'https://media.vogue.co.uk/photos/5d54476bf197840008101bf1/2:3/w_2560%2Cc_limit/original.jpg',
+  chromatica: 'https://preview.redd.it/um2fm98cwr161.jpg?width=640&crop=smart&auto=webp&s=061d81273f38a048c3eee289d4e873b6ed5fd1bf'
+};
+document.querySelectorAll('.img-panel[data-wiki]').forEach(panel => {
+  const key = panel.getAttribute('data-wiki');
+  panel.style.backgroundImage = imageMap[key] ? `url('${imageMap[key]}')` : 'linear-gradient(135deg,#1a1a1a,#2a0a1a)';
+});
+
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement)
+    document.getElementById('exitBtn').style.display = 'none';
+});
+</script>
+</body>
+</html>
